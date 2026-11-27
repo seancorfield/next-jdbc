@@ -64,13 +64,14 @@
 
 (defn run-tests "Run the test suite for various Clojure versions and databases."
   {:org.babashka/cli {:spec {:all-versions {:coerce :boolean}
+                             :clj          {} ; string
                              :jdk          {} ; string
                              :local        {:coerce :boolean}
                              :maria        {:coerce :boolean}}}}
   [opts]
   (let [versions (if (:all-versions opts)
                    ["1.10" "1.11" "1.12" "1.13"]
-                   ["1.12"])
+                   [(str "1." (:clj opts "12"))])
         env
         (cond (:local opts)
               {}
@@ -92,10 +93,7 @@
                   ;; 11 17 -- no xtdb
                   ;; 21 -- xtdb
                   ;; 25 -- xtdb, native access all unnamed
-                  (if-let [jdk (:jdk opts)]
-                    (str ":jdk" jdk)
-                    ;; sean's local default
-                    ":jdk25"))))))
+                  ":jdk" (:jdk opts "25"))))))
 
 ;; low-level build tasks:
 
