@@ -30,7 +30,7 @@
                       org.mariadb.jdbc/mariadb-java-client {:mvn/version "4.0.0"}
                       com.mysql/mysql-connector-j {:mvn/version "26.10.0"}
                       ;; 42.7.4 changes update count (to -1) for stored procs:
-                      org.postgresql/postgresql {:mvn/version "42.7.15"}
+                      org.postgresql/postgresql {:mvn/version "42.7.14"}
                       io.zonky.test/embedded-postgres {:mvn/version "2.2.3"}
                       io.zonky.test.postgres/embedded-postgres-binaries-darwin-amd64  {:mvn/version "19.0.0"}
                       io.zonky.test.postgres/embedded-postgres-binaries-linux-amd64   {:mvn/version "19.0.0"}
