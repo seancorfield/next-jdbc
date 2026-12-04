@@ -9,7 +9,7 @@
  {;; versions to test against:
   :1.10 {:override-deps {org.clojure/clojure {:mvn/version "1.10.3"}}}
   :1.11 {:override-deps {org.clojure/clojure {:mvn/version "1.11.4"}}}
-  :1.12 {:override-deps {org.clojure/clojure {:mvn/version "1.12.7"}}}
+  :1.12 {:override-deps {org.clojure/clojure {:mvn/version "1.12.8~"}}}
   :1.13 {:override-deps {org.clojure/clojure {:mvn/version "1.13.0-alpha11"}}}
 
   ;; running tests/checks of various kinds:
@@ -30,13 +30,13 @@
                       org.mariadb.jdbc/mariadb-java-client {:mvn/version "4.0.0"}
                       com.mysql/mysql-connector-j {:mvn/version "26.10.0"}
                       ;; 42.7.4 changes update count (to -1) for stored procs:
-                      org.postgresql/postgresql {:mvn/version "42.7.14"}
-                      io.zonky.test/embedded-postgres {:mvn/version "2.2.2"}
-                      io.zonky.test.postgres/embedded-postgres-binaries-darwin-amd64  {:mvn/version "18.7.0"}
-                      io.zonky.test.postgres/embedded-postgres-binaries-linux-amd64   {:mvn/version "18.7.0"}
-                      io.zonky.test.postgres/embedded-postgres-binaries-windows-amd64 {:mvn/version "18.7.0"}
+                      org.postgresql/postgresql {:mvn/version "42.7.15"}
+                      io.zonky.test/embedded-postgres {:mvn/version "2.2.3"}
+                      io.zonky.test.postgres/embedded-postgres-binaries-darwin-amd64  {:mvn/version "19.0.0"}
+                      io.zonky.test.postgres/embedded-postgres-binaries-linux-amd64   {:mvn/version "19.0.0"}
+                      io.zonky.test.postgres/embedded-postgres-binaries-windows-amd64 {:mvn/version "19.0.0"}
                       org.xerial/sqlite-jdbc {:mvn/version "3.54.1.0"}
-                      com.microsoft.sqlserver/mssql-jdbc {:mvn/version "13.6.2.jre11"}
+                      com.microsoft.sqlserver/mssql-jdbc {:mvn/version "13.6.3.jre11"}
                       ;; use log4j2 to reduce log noise during testing:
                       org.apache.logging.log4j/log4j-api {:mvn/version "2.26.1"}
                       ;; bridge everything into log4j:
@@ -50,9 +50,9 @@
   :jdk11 {}
   :jdk17 {}
   :jdk21 {:extra-deps {;; only need the XTDB API module:
-                       com.xtdb/xtdb-api {:mvn/version "2.2.0"}}}
+                       com.xtdb/xtdb-api {:mvn/version "2.2.1"}}}
   :jdk25 {:extra-deps {;; only need the XTDB API module:
-                       com.xtdb/xtdb-api {:mvn/version "2.2.0"}}
+                       com.xtdb/xtdb-api {:mvn/version "2.2.1"}}
           :jvm-opts [;; for SQLite on JDK 25 locally
                      "--enable-native-access=ALL-UNNAMED"]}
   :neil {:project {:version "1.4.72"}}}}
