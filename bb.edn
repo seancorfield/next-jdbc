@@ -1,3 +1,11 @@
+;; all tasks that run tests can also accept:
+;;   --all-versions - run tests against all supported Clojure versions
+;;   --clj <nn>     - indicate which Clojure version to test (defaults to 1.8)
+;;   --jdk <nn>     - indicate which JDK version to test (defaults to 25)
+;;   --local        - test against local/in-memory databases only
+;;   --maria        - test against MariaDB (instead of MySQL)
+;; the docker test accepts --up / --down
+
 {:paths ["."]
  :deps {io.github.babashka/deps-deploy {:mvn/version "0.0.1"}}
  :tasks
