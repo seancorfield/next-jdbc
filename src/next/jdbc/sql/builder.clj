@@ -25,7 +25,7 @@
   resulting string looks 'suspicious' as a table or column."
   [k]
   (let [entity     (name k)
-        suspicious #";"]
+        suspicious #";,"]
     (when-not *allow-suspicious-entities*
       (when (re-find suspicious entity)
         (throw (ex-info (str "suspicious character found in entity: " entity)
