@@ -31,6 +31,8 @@ and it returns a single value (the aggregate). `aggregate-by-keys` accepts the
 same options as `find-by-keys` except that `:columns` may not be specified
 (since it is used to add the aggregate to the query).
 
+> Note: It should go without saying but you should never convert user input directly into keywords (or symbols) for use in these functions, as it could lead to SQL injection vulnerabilities.
+
 ## `insert!`
 
 Given a table name (as a keyword) and a hash map of column names and values, this performs a single row insertion into the database:
